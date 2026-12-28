@@ -1059,9 +1059,10 @@ section[id] { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
   box-shadow: var(--focus-ring);
 }
 
-.form-group .field-invalid {
+.form-group .field-invalid,
+.form-group .field-invalid:focus {
   border-color: var(--accent-error);
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.3);
 }
 
 .form-hint {

@@ -363,7 +363,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (previewEl) previewEl.textContent = msg;
 
       if (shop) {
-        if (shopField) shopField.classList.remove('field-invalid');
+        if (shopField) {
+          shopField.classList.remove('field-invalid');
+          shopField.removeAttribute('aria-invalid');
+        }
         const subject = encodeURIComponent(
           mode === 'sell' ? `Sell My Phone Enquiry — ${shop.shortName}` :
           mode === '3dprint' ? `3D Printing Quote — ${shop.shortName}` :
@@ -391,6 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (shopField) {
           shopField.classList.add('field-invalid');
+          shopField.setAttribute('aria-invalid', 'true');
           shopField.focus();
         }
         return;
