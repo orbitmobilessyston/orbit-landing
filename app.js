@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------------------
  * Orbit Mobiles — Shared Client Script (orbitmobiles.uk)
- * Drives mobile nav, hero carousel, 32-model quote/enquiry router,
- * and mobile Call/Text shop chooser dialog.
+ * Drives accessible mobile nav, pausable hero carousel, 32-model quote/
+ * enquiry router, and mobile Call/Text shop chooser dialog.
  * ------------------------------------------------------------------------- */
 
 const ORBIT_SHOPS = {
@@ -44,6 +44,9 @@ const IPHONE_MODELS_GROUPED = [
 ];
 
 const OLDER_IPHONE_MODELS = ['iPhone XS Max', 'iPhone XS', 'iPhone XR', 'iPhone X', 'iPhone 8 Plus', 'iPhone 8', 'iPhone SE (2nd/3rd gen)'];
+
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>';
 
 function populateIphoneSelect(selectEl, includeOlder) {
   if (!selectEl) return;
@@ -93,55 +96,75 @@ function populateIphoneSelect(selectEl, includeOlder) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --- MOBILE NAVIGATION MENU ---
+  // --- ACCESSIBLE MOBILE NAVIGATION MENU ---
   const menuToggle = document.getElementById('mobile-menu-toggle');
   const navLinks = document.getElementById('nav-links');
 
   if (menuToggle && navLinks) {
-    const closeMenu = () => {
+    const closeMenu = (returnFocus = false) => {
       menuToggle.classList.remove('open');
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
+      if (returnFocus) menuToggle.focus();
     };
 
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.classList.toggle('open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        const firstLink = navLinks.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
     });
 
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => closeMenu(false));
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        closeMenu();
-        menuToggle.focus();
+        closeMenu(true);
       }
     });
   }
 
-  // --- HERO SLIDER CAROUSEL (Homepage only) ---
+  // --- ACCESSIBLE, PAUSABLE HERO CAROUSEL (Homepage only) ---
+  const heroSection = document.getElementById('hero-section');
   const track = document.getElementById('carousel-track');
-  if (track) {
+  if (heroSection && track) {
     const slides = Array.from(track.children);
     const nextButton = document.getElementById('slide-next');
     const prevButton = document.getElementById('slide-prev');
+    const pauseButton = document.getElementById('carousel-pause');
     const dotsContainer = document.getElementById('carousel-dots');
     const dots = dotsContainer ? Array.from(dotsContainer.children) : [];
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let currentIndex = 0;
     const slideCount = slides.length;
-    let slideInterval;
+    let slideInterval = null;
+    let userPaused = prefersReduced;
+    let hoverPaused = false;
+
+    const syncPauseButton = () => {
+      if (!pauseButton) return;
+      pauseButton.innerHTML = userPaused ? ICON_PLAY : ICON_PAUSE;
+      pauseButton.setAttribute('aria-pressed', String(userPaused));
+      pauseButton.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+    };
 
     const updateSlidePosition = (index) => {
       track.style.transform = `translateX(-${index * 100}%)`;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
       dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        const active = i === index;
+        dot.classList.toggle('active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
       });
       currentIndex = index;
     };
@@ -149,17 +172,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextSlide = () => updateSlidePosition((currentIndex + 1) % slideCount);
     const prevSlide = () => updateSlidePosition((currentIndex - 1 + slideCount) % slideCount);
 
+    const stopAutoplay = () => {
+      if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+      }
+    };
+
     const startAutoplay = () => {
-      if (prefersReduced) return;
-      clearInterval(slideInterval);
+      stopAutoplay();
+      if (userPaused || hoverPaused) return;
       slideInterval = setInterval(nextSlide, 6000);
     };
 
-    if (nextButton) {
-      nextButton.addEventListener('click', () => { nextSlide(); startAutoplay(); });
-    }
-    if (prevButton) {
-      prevButton.addEventListener('click', () => { prevSlide(); startAutoplay(); });
+    if (nextButton) nextButton.addEventListener('click', () => { nextSlide(); startAutoplay(); });
+    if (prevButton) prevButton.addEventListener('click', () => { prevSlide(); startAutoplay(); });
+    if (pauseButton) {
+      pauseButton.addEventListener('click', () => {
+        userPaused = !userPaused;
+        syncPauseButton();
+        if (userPaused) stopAutoplay(); else startAutoplay();
+      });
     }
     if (dotsContainer) {
       dotsContainer.addEventListener('click', (e) => {
@@ -169,6 +202,17 @@ document.addEventListener('DOMContentLoaded', () => {
         startAutoplay();
       });
     }
+
+    heroSection.addEventListener('mouseenter', () => { hoverPaused = true; stopAutoplay(); });
+    heroSection.addEventListener('mouseleave', () => { hoverPaused = false; startAutoplay(); });
+    heroSection.addEventListener('focusin', () => { hoverPaused = true; stopAutoplay(); });
+    heroSection.addEventListener('focusout', (e) => {
+      if (!heroSection.contains(e.relatedTarget)) { hoverPaused = false; startAutoplay(); }
+    });
+    heroSection.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { nextSlide(); startAutoplay(); }
+      if (e.key === 'ArrowLeft') { prevSlide(); startAutoplay(); }
+    });
 
     // Touch swipe support
     let touchStartX = 0;
@@ -181,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { passive: true });
 
+    syncPauseButton();
     updateSlidePosition(0);
     startAutoplay();
   }
@@ -271,9 +316,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (shop) lines.push(`Preferred shop: ${shop.name}`);
       if (mode === '3dprint') {
-        lines.push('(I can send my STL/OBJ/3MF file or photo in this chat/email.)');
+        lines.push('(I can attach my STL/OBJ/3MF file or photo in this chat/email.)');
       }
       return lines.join('\n');
+    };
+
+    const setActionState = (btn, href, label) => {
+      if (!btn) return;
+      if (href) {
+        btn.setAttribute('href', href);
+        btn.removeAttribute('role');
+        btn.removeAttribute('tabindex');
+        btn.setAttribute('aria-disabled', 'false');
+      } else {
+        btn.removeAttribute('href');
+        btn.setAttribute('role', 'button');
+        btn.setAttribute('tabindex', '0');
+        btn.setAttribute('aria-disabled', 'true');
+      }
+      btn.textContent = label;
     };
 
     const updateEstimateAndLinks = () => {
@@ -285,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (estimateEl) {
         const isIphoneScreen = (
-          (mode === 'screen') ||
+          mode === 'screen' ||
           (mode === 'repair' && (!deviceField || deviceField.value === 'iPhone') && faultField && faultField.value === 'Screen Replacement')
         );
         if (isIphoneScreen) {
@@ -293,53 +354,63 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (mode === 'sell') {
           estimateEl.innerHTML = '<strong>Guide price on enquiry · Firm offer in person only</strong><span>No obligation. Bring photo ID and sign out of iCloud / Find My before coming in for a final offer.</span>';
         } else if (mode === '3dprint') {
-          estimateEl.innerHTML = '<strong>Quote by file, material & print time</strong><span>Send your STL/OBJ/3MF file or dimensions via WhatsApp or email and we will confirm a price before printing.</span>';
+          estimateEl.innerHTML = '<strong>Quote by file, material &amp; print time</strong><span>Send your STL/OBJ/3MF file or dimensions via WhatsApp or email and we will confirm a price before printing.</span>';
         } else {
-          estimateEl.innerHTML = '<strong>Quote by model & part choice</strong><span>Exact price is confirmed by the shop before any work starts. No fix, no fee diagnostics.</span>';
+          estimateEl.innerHTML = '<strong>Quote by model &amp; part choice</strong><span>Exact price is confirmed by the shop before any work starts. No fix, no fee diagnostics.</span>';
         }
       }
 
       if (previewEl) previewEl.textContent = msg;
 
       if (shop) {
+        if (shopField) shopField.classList.remove('field-invalid');
         const subject = encodeURIComponent(
           mode === 'sell' ? `Sell My Phone Enquiry — ${shop.shortName}` :
           mode === '3dprint' ? `3D Printing Quote — ${shop.shortName}` :
           `Repair Quote Enquiry — ${shop.shortName}`
         );
-        if (waBtn) { waBtn.setAttribute('href', `https://wa.me/${shop.whatsapp}?text=${encoded}`); waBtn.setAttribute('aria-disabled', 'false'); waBtn.textContent = `WhatsApp ${shop.shortName}`; }
-        if (smsBtn) { smsBtn.setAttribute('href', `sms:${shop.sms}?&body=${encoded}`); smsBtn.setAttribute('aria-disabled', 'false'); smsBtn.textContent = `Text ${shop.shortName}`; }
-        if (emailBtn) { emailBtn.setAttribute('href', `mailto:${shop.email}?subject=${subject}&body=${encoded}`); emailBtn.setAttribute('aria-disabled', 'false'); emailBtn.textContent = `Email ${shop.shortName}`; }
-        if (callBtn) { callBtn.setAttribute('href', `tel:${shop.tel}`); callBtn.setAttribute('aria-disabled', 'false'); callBtn.textContent = `Call ${shop.shortName} (${shop.phoneDisplay})`; }
+        setActionState(waBtn, `https://wa.me/${shop.whatsapp}?text=${encoded}`, `WhatsApp ${shop.shortName}`);
+        setActionState(smsBtn, `sms:${shop.sms}?&body=${encoded}`, `Text ${shop.shortName}`);
+        setActionState(emailBtn, `mailto:${shop.email}?subject=${subject}&body=${encoded}`, `Email ${shop.shortName}`);
+        setActionState(callBtn, `tel:${shop.tel}`, `Call ${shop.shortName}`);
       } else {
-        if (waBtn) { waBtn.removeAttribute('href'); waBtn.setAttribute('aria-disabled', 'true'); waBtn.textContent = 'Send on WhatsApp'; }
-        if (smsBtn) { smsBtn.removeAttribute('href'); smsBtn.setAttribute('aria-disabled', 'true'); smsBtn.textContent = 'Send by Text'; }
-        if (emailBtn) { emailBtn.removeAttribute('href'); emailBtn.setAttribute('aria-disabled', 'true'); emailBtn.textContent = 'Send by Email'; }
-        if (callBtn) { callBtn.removeAttribute('href'); callBtn.setAttribute('aria-disabled', 'true'); callBtn.textContent = 'Call Chosen Shop'; }
+        setActionState(waBtn, null, 'Send on WhatsApp');
+        setActionState(smsBtn, null, 'Send by Text');
+        setActionState(emailBtn, null, 'Send by Email');
+        setActionState(callBtn, null, 'Call Chosen Shop');
       }
     };
 
-    const guardLink = (btn) => {
-      if (!btn) return;
-      btn.addEventListener('click', (e) => {
-        const shopKey = getShopKey();
-        if (!shopKey) {
-          e.preventDefault();
-          if (statusEl) {
-            statusEl.textContent = 'Please choose a shop (Syston or Leicester) first so your enquiry reaches the right team.';
-            statusEl.classList.add('error');
-          }
-          if (shopField) shopField.focus();
-          return;
-        }
+    const handleActionAttempt = (e) => {
+      const shopKey = getShopKey();
+      if (!shopKey) {
+        e.preventDefault();
         if (statusEl) {
-          statusEl.textContent = `Opening your message app to contact ${ORBIT_SHOPS[shopKey].name} (${ORBIT_SHOPS[shopKey].email}).`;
-          statusEl.classList.remove('error');
+          statusEl.textContent = 'Choose Syston or Leicester above first so your enquiry reaches the right shop.';
+          statusEl.classList.add('error');
         }
-      });
+        if (shopField) {
+          shopField.classList.add('field-invalid');
+          shopField.focus();
+        }
+        return;
+      }
+      if (statusEl) {
+        statusEl.textContent = `Opening your app to message ${ORBIT_SHOPS[shopKey].name} (${ORBIT_SHOPS[shopKey].email}).`;
+        statusEl.classList.remove('error');
+      }
     };
 
-    [waBtn, smsBtn, emailBtn, callBtn].forEach(guardLink);
+    [waBtn, smsBtn, emailBtn, callBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.addEventListener('click', handleActionAttempt);
+      btn.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && !btn.hasAttribute('href')) {
+          handleActionAttempt(e);
+        }
+      });
+    });
+
     form.addEventListener('input', () => {
       if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('error'); }
       updateEstimateAndLinks();
@@ -358,11 +429,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialogTitle = document.getElementById('shop-chooser-title');
   const dialogOptions = document.getElementById('shop-chooser-options');
   const dialogClose = document.getElementById('shop-chooser-close');
+  let lastTrigger = null;
 
   if (dialog && dialogTitle && dialogOptions) {
     document.querySelectorAll('[data-open-shop-chooser]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        const kind = trigger.dataset.openShopChooser; // 'call' or 'sms'
+        lastTrigger = trigger;
+        const kind = trigger.dataset.openShopChooser;
         dialogTitle.textContent = kind === 'sms' ? 'Text which shop?' : 'Call which shop?';
         dialogOptions.innerHTML = '';
 
@@ -373,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
           a.href = kind === 'sms'
             ? `sms:${shop.sms}?&body=${encodeURIComponent(`Hi ${shop.name}, I have a question about a repair / 3D print.`)}`
             : `tel:${shop.tel}`;
-          a.innerHTML = `<strong>${shop.name} — ${shop.phoneDisplay}</strong><span>${shop.address} · ${shop.hours}</span>`;
+          a.innerHTML = `<strong>${shop.name}</strong><span class="shop-choice-phone">${shop.phoneDisplay}</span><span class="shop-choice-meta">${shop.address} · ${shop.hours}</span>`;
           a.addEventListener('click', () => dialog.close());
           dialogOptions.appendChild(a);
         });
@@ -382,11 +455,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    if (dialogClose) {
-      dialogClose.addEventListener('click', () => dialog.close());
-    }
+    if (dialogClose) dialogClose.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (lastTrigger) lastTrigger.focus();
     });
   }
 });

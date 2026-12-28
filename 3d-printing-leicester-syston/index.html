@@ -339,8 +339,8 @@
         <div class="quote-layout">
           <div class="quote-card">
             <span class="section-tag">Fast Shop-Routed Enquiry</span>
-            <h2 class="section-title" style="font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:0.5rem;">Request a 3D Printing Quote</h2>
-            <p style="margin-bottom:1.5rem;font-size:0.96rem;">Tell us your material preference and whether you have an STL/OBJ/3MF file. Tap WhatsApp or Email to attach your file or a photo of the broken part.</p>
+            <h2 class="quote-title">Request a 3D Printing Quote</h2>
+            <p class="quote-subtitle">Tell us your material preference and whether you have an STL/OBJ/3MF file. Tap WhatsApp or Email to attach your file or a photo of the broken part.</p>
             <form class="quote-form" id="print-quote-form" data-quote-form="true" data-mode="3dprint" data-fixed-shop="" novalidate>
               
             <div class="form-grid-2">
@@ -388,7 +388,7 @@
               <p class="quote-actions-label">Send straight to the shop</p>
               <div class="btn-grid">
                 <a class="btn btn-whatsapp" data-action="whatsapp" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-                <a class="btn btn-primary" data-action="sms">Send by Text</a>
+                <a class="btn btn-secondary" data-action="sms">Send by Text</a>
                 <a class="btn btn-secondary" data-action="email">Send by Email</a>
                 <a class="btn btn-secondary" data-action="call">Call Chosen Shop</a>
               </div>
@@ -397,8 +397,8 @@
           </div>
           <div>
             
-      <div class="glass-card" style="display:flex;flex-direction:column;gap:1rem;">
-        <h3 style="color:var(--text-primary);">Tips for a faster quote</h3>
+      <div class="glass-card side-stack">
+        <h3 class="side-heading">Tips for a faster quote</h3>
         <ul class="check-list">
           <li>Attach your <strong>STL, OBJ, or 3MF</strong> file directly in WhatsApp or email</li>
           <li>Include rough <strong>dimensions (mm)</strong> and quantity needed</li>
@@ -427,11 +427,11 @@
     </section>
 
     <section class="section-padding">
-      <div class="section-container" style="max-width:920px;text-align:center;">
+      <div class="section-container section-centered">
         <span class="section-tag">Local Coverage</span>
         <h2 class="section-title">3D Printing Across Leicester &amp; Leicestershire</h2>
         <p class="section-subtitle">Ideal for students, engineers, hobbyists, and local businesses searching for 3D printing near me.</p>
-        <div class="areas-list" style="justify-content:center;"><span class="area-chip">Leicester City Centre</span><span class="area-chip">Syston</span><span class="area-chip">Narborough Road</span><span class="area-chip">Thurmaston</span><span class="area-chip">Birstall</span><span class="area-chip">Westcotes</span><span class="area-chip">Braunstone</span><span class="area-chip">Clarendon Park</span><span class="area-chip">Oadby</span><span class="area-chip">Wigston</span><span class="area-chip">Queniborough</span><span class="area-chip">Rothley</span><span class="area-chip">Sileby</span><span class="area-chip">Enderby</span><span class="area-chip">Loughborough</span></div>
+        <div class="areas-list justify-center"><span class="area-chip">Leicester City Centre</span><span class="area-chip">Syston</span><span class="area-chip">Narborough Road</span><span class="area-chip">Thurmaston</span><span class="area-chip">Birstall</span><span class="area-chip">Westcotes</span><span class="area-chip">Braunstone</span><span class="area-chip">Clarendon Park</span><span class="area-chip">Oadby</span><span class="area-chip">Wigston</span><span class="area-chip">Queniborough</span><span class="area-chip">Rothley</span><span class="area-chip">Sileby</span><span class="area-chip">Enderby</span><span class="area-chip">Loughborough</span></div>
       </div>
     </section>
 
@@ -560,14 +560,14 @@
           <img src="/assets/logo.png" alt="Orbit Mobiles" class="logo-img" width="1000" height="529" loading="lazy">
         </a>
         <p class="footer-tagline">Phone, laptop, tablet &amp; console repairs plus custom 3D printing in Syston and Leicester.</p>
-        <p class="form-hint" style="margin-top:0.85rem;">
+        <p class="footer-contact-meta">
           <strong>Syston:</strong> 8 Town Square, LE7 1GZ · <a href="tel:07708877665">07708 877665</a><br>
           <strong>Leicester:</strong> 222 Narborough Road, LE3 2AN · <a href="tel:07502223335">07502 223335</a>
         </p>
       </div>
       <div class="footer-links-grid">
         <div class="links-col">
-          <h5>Repairs in Syston &amp; Leicester</h5>
+          <p class="footer-col-title">Repairs in Syston &amp; Leicester</p>
           <a href="/iphone-screen-repair-syston/">iPhone screen repair in Syston</a>
           <a href="/iphone-screen-repair-leicester/">iPhone screen repair in Leicester</a>
           <a href="/iphone-battery-replacement-syston-leicester/">iPhone battery replacement</a>
@@ -576,14 +576,14 @@
           <a href="/console-repair-leicester-syston/">Gaming console repair</a>
         </div>
         <div class="links-col">
-          <h5>3D Printing &amp; More</h5>
+          <p class="footer-col-title">3D Printing &amp; More</p>
           <a href="/3d-printing-leicester-syston/">3D printing in Leicester &amp; Syston</a>
           <a href="/sell-your-phone-syston-leicester/">Sell your phone in Syston &amp; Leicester</a>
           <a href="/#quote-section">Get a repair quote</a>
           <a href="/#contact-section">Shop hours &amp; directions</a>
         </div>
         <div class="links-col">
-          <h5>Policies</h5>
+          <p class="footer-col-title">Policies</p>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms/">Terms of Service</a>
           <a href="/warranty/">3-Month Warranty</a>
@@ -602,7 +602,7 @@
   </nav>
   <dialog id="shop-chooser-dialog" class="shop-chooser-dialog" aria-labelledby="shop-chooser-title">
     <div class="shop-chooser-head">
-      <h3 id="shop-chooser-title">Choose a shop</h3>
+      <h2 id="shop-chooser-title">Choose a shop</h2>
       <button type="button" id="shop-chooser-close" class="dialog-close-btn" aria-label="Close">&times;</button>
     </div>
     <div class="shop-chooser-options" id="shop-chooser-options"></div>

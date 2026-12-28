@@ -195,7 +195,7 @@
   </header>
   <main id="main-content">
     <!-- Hero Carousel -->
-    <section id="hero-section" class="hero-carousel" aria-label="Featured Orbit Mobiles services">
+    <section id="hero-section" class="hero-carousel" aria-roledescription="carousel" aria-label="Featured Orbit Mobiles services">
       <div class="carousel-container" id="carousel-track">
         <!-- Slide 1: Primary keyword-rich H1 -->
         <div class="carousel-slide active">
@@ -295,13 +295,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
 
-      <div class="carousel-dots" id="carousel-dots" aria-label="Choose slide">
-        <button type="button" class="dot active" data-slide="0" aria-label="Slide 1: iPhone Screen Repair" aria-current="true"></button>
-        <button type="button" class="dot" data-slide="1" aria-label="Slide 2: 3D Printing"></button>
-        <button type="button" class="dot" data-slide="2" aria-label="Slide 3: Buy &amp; Sell Phones"></button>
-        <button type="button" class="dot" data-slide="3" aria-label="Slide 4: Laptop Repair"></button>
-        <button type="button" class="dot" data-slide="4" aria-label="Slide 5: iPad Repair"></button>
-        <button type="button" class="dot" data-slide="5" aria-label="Slide 6: Console Repair"></button>
+      <div class="carousel-controls">
+        <div class="carousel-dots" id="carousel-dots" aria-label="Choose slide">
+          <button type="button" class="dot active" data-slide="0" aria-label="Slide 1 of 6: iPhone Screen Repair" aria-current="true"></button>
+          <button type="button" class="dot" data-slide="1" aria-label="Slide 2 of 6: 3D Printing"></button>
+          <button type="button" class="dot" data-slide="2" aria-label="Slide 3 of 6: Buy &amp; Sell Phones"></button>
+          <button type="button" class="dot" data-slide="3" aria-label="Slide 4 of 6: Laptop Repair"></button>
+          <button type="button" class="dot" data-slide="4" aria-label="Slide 5 of 6: iPad Repair"></button>
+          <button type="button" class="dot" data-slide="5" aria-label="Slide 6 of 6: Console Repair"></button>
+        </div>
+        <button type="button" class="carousel-pause-btn" id="carousel-pause" aria-label="Pause slideshow" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
       </div>
     </section>
 
@@ -312,8 +317,8 @@
         <div class="quote-layout">
           <div class="quote-card">
             <span class="section-tag">Fast Shop-Routed Enquiry</span>
-            <h2 class="section-title" style="font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:0.5rem;">Get an Instant Enquiry Quote</h2>
-            <p style="margin-bottom:1.5rem;font-size:0.96rem;">Pick your device, exact model (all 32 iPhone 11–18 models plus earlier models from iPhone 8), fault, and preferred shop. Send directly via WhatsApp, text, or email — exact price confirmed before work starts.</p>
+            <h2 class="quote-title">Get an Instant Enquiry Quote</h2>
+            <p class="quote-subtitle">Pick your device, exact model (all 32 iPhone 11–18 models plus earlier models from iPhone 8), fault, and preferred shop. Send directly via WhatsApp, text, or email — exact price confirmed before work starts.</p>
             <form class="quote-form" id="home-quote-form" data-quote-form="true" data-mode="repair" data-fixed-shop="" novalidate>
               
             <div class="form-grid-2">
@@ -384,7 +389,7 @@
               <p class="quote-actions-label">Send straight to the shop</p>
               <div class="btn-grid">
                 <a class="btn btn-whatsapp" data-action="whatsapp" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-                <a class="btn btn-primary" data-action="sms">Send by Text</a>
+                <a class="btn btn-secondary" data-action="sms">Send by Text</a>
                 <a class="btn btn-secondary" data-action="email">Send by Email</a>
                 <a class="btn btn-secondary" data-action="call">Call Chosen Shop</a>
               </div>
@@ -393,16 +398,16 @@
           </div>
           <div>
             
-            <div class="glass-card" style="display:flex;flex-direction:column;gap:1.25rem;">
-              <h3 style="color:var(--text-primary);font-size:1.3rem;">Direct Shop Links</h3>
-              <p style="font-size:0.93rem;">Prefer a dedicated page? Pick the service and shop closest to you:</p>
-              <div class="related-links-grid" style="grid-template-columns:1fr;">
+            <div class="glass-card side-stack">
+              <h3 class="side-heading">Direct Shop Links</h3>
+              <p class="side-copy">Prefer a dedicated page? Pick the service and shop closest to you:</p>
+              <div class="related-links-grid side-links-single">
                 <a href="/iphone-screen-repair-syston/" class="related-link-card"><strong>iPhone Screen Repair in Syston</strong><span>8 Town Square · From £25 · Mon–Sat 10:00–17:30</span></a>
                 <a href="/iphone-screen-repair-leicester/" class="related-link-card"><strong>iPhone Screen Repair in Leicester</strong><span>222 Narborough Rd · From £25 · Open 10:30–18:30 daily</span></a>
                 <a href="/3d-printing-leicester-syston/" class="related-link-card"><strong>3D Printing in Leicester &amp; Syston</strong><span>FDM, resin, CAD &amp; replacement parts</span></a>
                 <a href="/iphone-battery-replacement-syston-leicester/" class="related-link-card"><strong>iPhone Battery Replacement</strong><span>Genuine or aftermarket · quote by model</span></a>
               </div>
-              <div class="callout-note" style="margin-top:0.25rem;"><strong>Pricing rule:</strong> iPhone screen repairs start from <strong>£25</strong> (iPhone 8 onwards). All other repairs are quoted individually once the shop confirms the model and part choice.</div>
+              <div class="callout-note callout-tight"><strong>Pricing rule:</strong> iPhone screen repairs start from <strong>£25</strong> (iPhone 8 onwards). All other repairs are quoted individually once the shop confirms the model and part choice.</div>
             </div>
           </div>
         </div>
@@ -519,13 +524,13 @@
           <div>
             <span class="section-tag">Buy &amp; Sell Phones</span>
             <h2>Buying or Selling a Phone in Syston or Leicester?</h2>
-            <p style="font-size:1.02rem;margin-bottom:1.25rem;">We buy and sell phones at both shops — including working devices, cracked or faulty phones, and selected iCloud-locked handsets for parts. Tell us what you are looking for instead of chasing dead-end stock lists, or ask for a no-obligation guide price on your current phone.</p>
+            <p class="lead-copy mb-5">We buy and sell phones at both shops — including working devices, cracked or faulty phones, and selected iCloud-locked handsets for parts. Tell us what you are looking for instead of chasing dead-end stock lists, or ask for a no-obligation guide price on your current phone.</p>
             <div class="btn-row">
               <a href="/sell-your-phone-syston-leicester/" class="btn btn-primary">Sell Your Phone</a>
               <a href="#quote-section" class="btn btn-secondary">Tell Us What You Want</a>
             </div>
           </div>
-          <div class="info-card" style="background:rgba(10,10,14,0.65);">
+          <div class="info-card card-dark">
             <h3>What we look for</h3>
             <ul class="check-list">
               <li>Working &amp; damaged iPhones (mainly iPhone 11 onwards)</li>
@@ -545,7 +550,7 @@
           <div>
             <span class="section-tag">Quality First</span>
             <h2 class="section-title">Why Syston &amp; Leicester Choose Orbit Mobiles</h2>
-            <p style="font-size:1.04rem;max-width:58ch;">Every repair starts with clear diagnostics and an honest quote before work begins. Whether you need a same-day iPhone screen, laptop troubleshooting, console HDMI fix, or a custom 3D printed bracket, both shops follow the same standards.</p>
+            <p class="lead-copy">Every repair starts with clear diagnostics and an honest quote before work begins. Whether you need a same-day iPhone screen, laptop troubleshooting, console HDMI fix, or a custom 3D printed bracket, both shops follow the same standards.</p>
 
             <div class="feature-bullets-list">
               <div class="bullet-item">
@@ -668,14 +673,14 @@
           <img src="/assets/logo.png" alt="Orbit Mobiles" class="logo-img" width="1000" height="529" loading="lazy">
         </a>
         <p class="footer-tagline">Phone, laptop, tablet &amp; console repairs plus custom 3D printing in Syston and Leicester.</p>
-        <p class="form-hint" style="margin-top:0.85rem;">
+        <p class="footer-contact-meta">
           <strong>Syston:</strong> 8 Town Square, LE7 1GZ · <a href="tel:07708877665">07708 877665</a><br>
           <strong>Leicester:</strong> 222 Narborough Road, LE3 2AN · <a href="tel:07502223335">07502 223335</a>
         </p>
       </div>
       <div class="footer-links-grid">
         <div class="links-col">
-          <h5>Repairs in Syston &amp; Leicester</h5>
+          <p class="footer-col-title">Repairs in Syston &amp; Leicester</p>
           <a href="/iphone-screen-repair-syston/">iPhone screen repair in Syston</a>
           <a href="/iphone-screen-repair-leicester/">iPhone screen repair in Leicester</a>
           <a href="/iphone-battery-replacement-syston-leicester/">iPhone battery replacement</a>
@@ -684,14 +689,14 @@
           <a href="/console-repair-leicester-syston/">Gaming console repair</a>
         </div>
         <div class="links-col">
-          <h5>3D Printing &amp; More</h5>
+          <p class="footer-col-title">3D Printing &amp; More</p>
           <a href="/3d-printing-leicester-syston/">3D printing in Leicester &amp; Syston</a>
           <a href="/sell-your-phone-syston-leicester/">Sell your phone in Syston &amp; Leicester</a>
           <a href="/#quote-section">Get a repair quote</a>
           <a href="/#contact-section">Shop hours &amp; directions</a>
         </div>
         <div class="links-col">
-          <h5>Policies</h5>
+          <p class="footer-col-title">Policies</p>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms/">Terms of Service</a>
           <a href="/warranty/">3-Month Warranty</a>
@@ -710,7 +715,7 @@
   </nav>
   <dialog id="shop-chooser-dialog" class="shop-chooser-dialog" aria-labelledby="shop-chooser-title">
     <div class="shop-chooser-head">
-      <h3 id="shop-chooser-title">Choose a shop</h3>
+      <h2 id="shop-chooser-title">Choose a shop</h2>
       <button type="button" id="shop-chooser-close" class="dialog-close-btn" aria-label="Close">&times;</button>
     </div>
     <div class="shop-chooser-options" id="shop-chooser-options"></div>
