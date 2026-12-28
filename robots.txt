@@ -1,6 +1,6 @@
-# Allow all search engine crawlers to index our website
+# Allow all search engine crawlers to index public pages
 User-agent: *
 Allow: /
 
-# Direct crawlers to the sitemap index
-Sitemap: https://www.orbitmobiles.uk/sitemap.xml
+# Canonical XML sitemap
+Sitemap: https://orbitmobiles.uk/sitemap.xml
